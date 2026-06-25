@@ -25,6 +25,7 @@ public class MainActivity extends AppCompatActivity implements ImageAdapter.OnIm
 
     private static final int PERMISSION_REQUEST_CODE = 100;
     private RecyclerView recyclerView;
+    private FastScroller fastScroller;
     private ImageAdapter adapter;
     private List<ImageItem> imageList;
 
@@ -34,11 +35,14 @@ public class MainActivity extends AppCompatActivity implements ImageAdapter.OnIm
         setContentView(R.layout.activity_main);
 
         recyclerView = findViewById(R.id.recyclerView);
+        fastScroller = findViewById(R.id.fastScroller);
         imageList = new ArrayList<>();
         
         recyclerView.setLayoutManager(new GridLayoutManager(this, 3));
         adapter = new ImageAdapter(this, imageList, this);
         recyclerView.setAdapter(adapter);
+        
+        fastScroller.setRecyclerView(recyclerView);
 
         checkPermissionAndLoadImages();
     }
