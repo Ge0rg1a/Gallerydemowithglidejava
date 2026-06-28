@@ -44,10 +44,10 @@ public class ImageAdapter extends RecyclerView.Adapter<ImageAdapter.ImageViewHol
         
         Glide.with(context)
                 .load(item.getUri())
-                .placeholder(android.R.drawable.ic_menu_gallery)
-                .error(android.R.drawable.ic_menu_report_image)
+                .thumbnail(0.1f)
+                .override(200, 200)
                 .centerCrop()
-                .transition(DrawableTransitionOptions.withCrossFade())
+                .error(android.R.drawable.ic_menu_report_image)
                 .into(holder.imageView);
 
         holder.imageView.setOnClickListener(v -> {

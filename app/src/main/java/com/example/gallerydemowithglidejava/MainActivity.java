@@ -38,7 +38,7 @@ public class MainActivity extends AppCompatActivity implements ImageAdapter.OnIm
         fastScroller = findViewById(R.id.fastScroller);
         imageList = new ArrayList<>();
         
-        recyclerView.setLayoutManager(new GridLayoutManager(this, 3));
+        recyclerView.setLayoutManager(new GridLayoutManager(this, 4));
         adapter = new ImageAdapter(this, imageList, this);
         recyclerView.setAdapter(adapter);
         
